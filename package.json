@@ -1,24 +1,17 @@
 {
-  "name": "matematik-terapi-evi",
-  "version": "1.0.0",
-  "description": "Matematik Terapi Evi: birebir matematik özel dersi web sitesi (Node.js, Express, EJS, Knex)",
+  "name": "ozel-ders-site",
+  "version": "0.1.0",
+  "description": "Özel ders veren bir eğitmen için web sitesi (BILP2135 gerçek müşteri projesi)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
-  "dependencies": {
-    "cookie-session": "^2.1.1",
-    "ejs": "^7.0.2",
-    "express": "^5.3.0",
-    "knex": "^3.3.0",
-    "pg": "^8.23.1"
-  },
-  "optionalDependencies": {
-    "better-sqlite3": "^13.2.0"
-  },
-  "private": true,
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
   }
 }
