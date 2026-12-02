@@ -41,7 +41,7 @@
 
       <ul class="bars">
         <% result.rows.forEach(function (r) { %>
-          <li><span class="bar-label"><%= r.name %></span><span class="bar"><span style="width: <%= Math.max(0, r.net / r.total * 100) %>%"></span></span><span class="bar-val"><%= fmtN(r.net) %> / <%= r.total %></span></li>
+          <li><span class="bar-label"><%= r.name %></span><span class="nbar"><span style="width: <%= Math.max(0, r.net / r.total * 100) %>%"></span></span><span class="bar-val"><%= fmtN(r.net) %> / <%= r.total %></span></li>
         <% }) %>
       </ul>
 
