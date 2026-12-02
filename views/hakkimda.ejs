@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<section class="wrap narrow page-head">
+  <p class="eyebrow">Hakkımda</p>
+  <h1>Merhaba, ben <%= site.teacher.name %>.</h1>
+  <p class="lead"><%= site.about.intro %></p>
+</section>
+
+<section class="wrap narrow prose">
+  <% site.about.sections.forEach((sec) => { %>
+    <h2><%= sec.heading %></h2>
+    <% sec.paragraphs.forEach((p) => { %><p><%= p %></p><% }) %>
+  <% }) %>
+
+  <h2>Derslerde ilkelerim</h2>
+  <div class="grid">
+    <% site.about.principles.forEach((p) => { %>
+      <article class="card"><h3><%= p.title %></h3><p><%= p.text %></p></article>
+    <% }) %>
+  </div>
+
+  <div class="card cta-card">
+    <h3>Önce kendi netlerine bak</h3>
+    <p>Bir deneme sonucunu girerek hangi dersten başlayabileceğini görebilirsin.</p>
+    <a class="btn" href="/net-analizi">Net analizine git</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

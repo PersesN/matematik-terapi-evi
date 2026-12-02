@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | <%= site.name %></title>
+  <meta name="description" content="<%= site.description %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/"><span class="mark">π</span><%= site.name %></a>
+    <nav>
+      <a href="/" class="<%= currentPath === '/' ? 'on' : '' %>">Ana Sayfa</a>
+      <a href="/hakkimda" class="<%= currentPath === '/hakkimda' ? 'on' : '' %>">Hakkımda</a>
+      <a href="/net-analizi" class="<%= currentPath === '/net-analizi' ? 'on' : '' %>">Net Analizi</a>
+      <a href="/#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+<main>
