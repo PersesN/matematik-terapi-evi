@@ -1,0 +1,83 @@
+<%- include('partials/head') %>
+<section class="page">
+  <div class="wrap">
+    <div class="narrow">
+      <h1>LGS Net Analizi</h1>
+      <p class="lead">Deneme sonucunu gir. Netini hesaplayalım, matematikte boşların ve yanlışların ne anlattığına birlikte bakalım.</p>
+    </div>
+    <form class="form net-form" method="post" action="/net-analizi#sonuc">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="net-grid" role="group" aria-label="Ders ders doğru ve yanlış sayıları">
+        <div class="net-head"><span>Ders</span><span>Doğru</span><span>Yanlış</span></div>
+        <% SUBJECTS.forEach(function (s) { %>
+          <div class="net-row<%= e[s.key] ? ' bad' : '' %>">
+            <label for="<%= s.key %>_d"><strong><%= s.name %></strong> <span class="hint">(<%= s.total %> soru)</span></label>
+            <input id="<%= s.key %>_d" name="<%= s.key %>_d" type="number" inputmode="numeric" min="0" max="<%= s.total %>" placeholder="0" value="<%= v[s.key + '_d'] || '' %>">
+            <input id="<%= s.key %>_y" name="<%= s.key %>_y" type="number" inputmode="numeric" min="0" max="<%= s.total %>" placeholder="0" aria-label="<%= s.name %> yanlış" value="<%= v[s.key + '_y'] || '' %>">
+            <% if (e[s.key]) { %><p class="err"><%= e[s.key] %></p><% } %>
+          </div>
+        <% }) %>
+      </div>
+      <p class="hint">Boş sayısı otomatik hesaplanır. Boş bıraktığın sorular için bir şey yazmana gerek yok.</p>
+      <div class="two">
+        <div class="field<%= e.hedef ? ' bad' : '' %>">
+          <label for="hedef">Matematik hedef netin <span class="hint">(isteğe bağlı)</span></label>
+          <input id="hedef" name="hedef" type="text" inputmode="decimal" placeholder="Örneğin 18" value="<%= v.hedef || '' %>">
+          <% if (e.hedef) { %><p class="err"><%= e.hedef %></p><% } %>
+        </div>
+        <div class="field<%= e.hafta ? ' bad' : '' %>">
+          <label for="hafta">Sınava kaç hafta var? <span class="hint">(isteğe bağlı)</span></label>
+          <input id="hafta" name="hafta" type="number" inputmode="numeric" min="1" max="52" placeholder="Örneğin 20" value="<%= v.hafta || '' %>">
+          <% if (e.hafta) { %><p class="err"><%= e.hafta %></p><% } %>
+        </div>
+      </div>
+      <button class="btn" type="submit">Analiz et</button>
+    </form>
+
+    <% if (result) { var m = result.mat; %>
+    <div class="result" id="sonuc">
+      <div class="big-net"><span class="big"><%= fmtN(result.totalNet) %></span><span class="of">/ <%= result.maxTotal %> toplam net</span></div>
+      <% if (result.weakest) { %><p>En fazla gelişme alanı: <strong><%= result.weakest.name %></strong> (<%= fmtN(result.weakest.net) %> / <%= result.weakest.total %> net).</p><% } %>
+
+      <ul class="bars">
+        <% result.rows.forEach(function (r) { %>
+          <li><span class="bar-label"><%= r.name %></span><span class="bar"><span style="width: <%= Math.max(0, r.net / r.total * 100) %>%"></span></span><span class="bar-val"><%= fmtN(r.net) %> / <%= r.total %></span></li>
+        <% }) %>
+      </ul>
+
+      <h2>Matematiğe yakından bakalım</h2>
+      <%- include('partials/stack', { d: m.d, y: m.y, b: m.b }) %>
+      <p>Matematik neti: <strong><%= fmtN(m.net) %></strong> / 20</p>
+      <div class="insights">
+        <% result.insights.forEach(function (i, idx) { %>
+          <article class="insight i<%= idx % 3 %>"><h3><%= i.title %></h3><p><%= i.text %></p></article>
+        <% }) %>
+        <% if (result.goal) { %><article class="insight i2"><h3>Hedefin</h3><p><%= result.goal %></p></article><% } %>
+      </div>
+
+      <h2>Boş mu bırakayım, işaretleyeyim mi?</h2>
+      <p>Hiçbir şıkkı eleyemiyorsan rastgele işaretlemek ortalamada ne kazandırır ne kaybettirir. Bir şıkkı eleyebiliyorsan ortalama etki artıya geçer.</p>
+      <div class="scroll"><table class="ev">
+        <thead><tr><th>Elediğin şık</th><th>Doğru gelme ihtimali</th><th>Soru başına ortalama net etkisi</th></tr></thead>
+        <tbody>
+          <tr><td>Hiçbiri</td><td>1/4</td><td>0</td></tr>
+          <tr><td>1 şık</td><td>1/3</td><td>+0,11</td></tr>
+          <tr><td>2 şık</td><td>1/2</td><td>+0,33</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint">Dört şıklı soru ve "3 yanlış 1 doğruyu götürür" kuralına göre ortalama etkidir. Tek bir sınavda şans oynayabilir.</p>
+
+      <h2>Yanlışlarının nedenini yaz</h2>
+      <p>Bir sonraki denemede her yanlışının yanına nedenini not et. Birkaç denemede aynı neden öne çıkıyorsa nereye çalışman gerektiği belli olur.</p>
+      <ul class="reasons"><li>Konu eksiğiydi</li><li>İşlem hatası yaptım</li><li>Soruyu yanlış okudum</li><li>Süre yetmedi</li></ul>
+
+      <div class="cta">
+        <div><h2>Sonuçları birlikte yorumlayalım</h2><p>Bu sonuç hazır mesaj olarak görüşme talebine eklenir.</p></div>
+        <a class="btn" href="/randevu?d=<%= m.d %>&amp;y=<%= m.y %>">Görüşme talebi oluştur</a>
+      </div>
+      <p class="hint note">Bu araç LGS puanı ya da yüzdelik dilim hesaplamaz. Puan, tüm adayların sonuçlarına göre belirlendiği için yalnızca netten hesaplanamaz. Soru sayıları ve net formülü son resmî LGS modeline göredir, güncel sınav kılavuzunu MEB'den kontrol et.</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+<%- include('partials/foot') %>

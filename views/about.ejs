@@ -1,0 +1,74 @@
+<%- include('partials/head') %>
+<section class="page">
+  <div class="wrap about-top">
+    <div>
+      <h1>Hakkımda</h1>
+      <p class="lead">Marmara Üniversitesi'nde psikoloji okudum, matematik özel öğretmenliği yapıyorum. İki alanı derste bir araya getiriyorum.</p>
+      <p>Matematikte zorlanan bir öğrencinin yanında oturduğumda önce şunu merak ederim: Bu öğrenci neyi bilmiyor, yoksa bildiğini göstermesine ne engel oluyor? Cevap çoğu zaman ikisinin karışımıdır ve ikisine birden bakmak gerekir.</p>
+    </div>
+    <div class="portrait">
+      <% if (hasPhoto) { %>
+        <img src="/portre.jpg" alt="Matematik Terapi Evi öğretmeni" width="360" height="360">
+      <% } else { %>
+        <svg viewBox="0 0 360 360" role="img" aria-label="Matematik Terapi Evi logosu"><circle cx="180" cy="180" r="150" fill="#CFE5DA"/><circle cx="262" cy="104" r="46" fill="#DDD8F5"/><circle cx="90" cy="268" r="34" fill="#F8EDC8"/><text x="180" y="226" font-size="150" text-anchor="middle" fill="#3E6A5C" font-family="Bricolage Grotesque, serif" font-weight="700">π</text></svg>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap narrow">
+    <h2>Yolculuk</h2>
+    <ol class="path">
+      <li>
+        <h3>Psikoloji eğitimi</h3>
+        <p>Psikolojiyi Marmara Üniversitesi'nde okudum. Bu eğitim bana insanın nasıl öğrendiğini, neden kaygılandığını ve neyin motive ettiğini anlamak için bir bakış açısı kazandırdı.</p>
+      </li>
+      <li>
+        <h3>Matematik özel öğretmenliği</h3>
+        <p>Matematik özel dersleri veriyorum. Öğrencilerin matematikte takılmasının ardında sık sık yalnızca konu eksikliği değil, geçmişte yaşanmış kötü bir deneyim, kaygı ya da kaçınma da oluyor.</p>
+      </li>
+      <li>
+        <h3>Matematik Terapi Evi</h3>
+        <p>İki birikimi tek çatı altında topladım: konuyu öğreten ama öğrencinin ruh halini de gözeten bir ders anlayışı.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Psikoloji matematiğe ne katıyor?</h2>
+    <div class="about-grid">
+      <div class="point"><h3>Kaygıyı anlamak</h3><p>Matematik kaygısı çoğu zaman yetenekle değil, geçmiş deneyimlerle ilgilidir. Kaygı ders içinde fark edilir ve küçültülmeye çalışılır. Amaç, öğrencinin "yapamıyorum" yerine "henüz çözemedim" diyebilmesi.</p></div>
+      <div class="point"><h3>Küçük hedefler</h3><p>Büyük bir konuyu bir anda aşmaya çalışmak yerine, her derste bitirilebilir küçük bir hedef konur. Biten bir iş, bir sonraki ders için motivasyon bırakır.</p></div>
+      <div class="point"><h3>Hatayı bilgi olarak görmek</h3><p>Yanlış cevap yargılanmaz, incelenir. Hata, eksik halkanın nerede olduğunu gösterir ve çalışmayı oraya yönlendirir.</p></div>
+      <div class="point"><h3>Dikkat ve çalışma düzeni</h3><p>Uzun ve nadir çalışmak yerine kısa ve düzenli çalışmak daha sürdürülebilirdir. Ders dışındaki çalışma planı da buna göre kurulur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>Bir ders nasıl geçer?</h2>
+    <ol class="steps">
+      <li><h3>Isınma</h3><p>Kolay bir soruyla başlanır, gerginlik düşer.</p></li>
+      <li><h3>Hedef konu</h3><p>O günün konusu öğrencinin seviyesinden anlatılır.</p></li>
+      <li><h3>Birlikte çözüm</h3><p>Öğrenci düşündüğünü sesli anlatır, hata varsa birlikte bulunur.</p></li>
+      <li><h3>Kapanış</h3><p>Bitirilen şey not edilir, küçük bir çalışma önerilir.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow prose">
+    <h2>LGS'ye hazırlananlar için</h2>
+    <p>LGS'ye hazırlanan öğrencilerle matematik odaklı çalışıyorum. Deneme sonuçlarına yalnızca nete değil, boş ve yanlış dağılımına da bakıyorum, çünkü aynı net farklı sorunları gizleyebilir. Sitedeki <a href="/net-analizi">LGS Net Analizi</a> aracı bu yaklaşımın küçük bir örneği.</p>
+    <p>Matematik Terapi Evi bir klinik ya da terapi merkezi değil, matematik özel ders hizmetidir. Ders dışında psikolojik destek gerektiren bir durum fark edersem öğrenci ve ailesini bir ruh sağlığı uzmanına yönlendiririm.</p>
+    <div class="cta">
+      <div><h2>Tanışmak ister misiniz?</h2><p>Görüşme talebi oluşturun, size dönüş yapılsın.</p></div>
+      <a class="btn" href="/randevu">Görüşme talebi oluştur</a>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

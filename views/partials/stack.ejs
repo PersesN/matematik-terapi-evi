@@ -1,0 +1,9 @@
+<% var sum = d + y + b; %>
+<div class="stack" role="img" aria-label="<%= d %> doğru, <%= y %> yanlış, <%= b %> boş">
+  <span class="s-d" style="width: <%= d / sum * 100 %>%"></span><span class="s-y" style="width: <%= y / sum * 100 %>%"></span><span class="s-b" style="width: <%= b / sum * 100 %>%"></span>
+</div>
+<ul class="legend">
+  <li><i class="s-d"></i><%= d %> doğru</li>
+  <li><i class="s-y"></i><%= y %> yanlış</li>
+  <li><i class="s-b"></i><%= b %> boş</li>
+</ul>
